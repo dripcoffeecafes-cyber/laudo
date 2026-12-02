@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Página só para quem tem o link: fora do Google, sem seguir links, sem imagens nos resultados.
+     Não bloquear no robots.txt: o Google precisa ler esta linha para respeitá-la. -->
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noimageindex, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Laudos · Clube Blooming</title>
+<meta name="theme-color" content="#1D1D1B">
+<link rel="icon" href="img/logo-branco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto: #1D1D1B; --preto-700: #3F3D3B; --cinza: #716F6E; --linha: #CDCCCC; --cinza-100: #F0EEEC;
+  --papel: #F9F6F4; --branco: #FFFFFF;
+  --serif: 'Newsreader', Georgia, serif; --sans: 'Archivo', Helvetica, Arial, sans-serif;
+  --cor: #3F3D3B; --cor-clara: #CDCCCC; --tinta: #FFFFFF;
+}
+[data-cor="tangerina"] { --cor: #A55115; --cor-clara: #E58B55; }
+[data-cor="fruta-amarela"] { --cor: #EEBC4A; --cor-clara: #EEBC4A; --tinta: #1D1D1B; }
+[data-cor="cereja"] { --cor: #A23E35; --cor-clara: #ED8174; }
+[data-cor="jabuticaba"] { --cor: #642F68; --cor-clara: #C88CCB; }
+[data-cor="flor"] { --cor: #5D5685; --cor-clara: #A39CD4; }
+[data-cor="erva"] { --cor: #617136; --cor-clara: #9BAE6D; }
+[data-cor="canela"] { --cor: #854734; --cor-clara: #D6917B; }
+[data-cor="cacau"] { --cor: #624539; --cor-clara: #C09B8B; }
+[data-cor="mel"] { --cor: #8F6213; --cor-clara: #CD9A50; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--preto); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.rotulo { font: 650 11px/1.3 var(--sans); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 20; background: var(--preto); color: #fff; }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.topo img { height: 30px; width: auto; }
+.topo .rotulo { color: #A9A6A2; }
+
+/* abertura */
+.abre { position: relative; color: #fff; background: var(--preto) url('img/tres-cafes.webp') center 40% / cover no-repeat; }
+.abre::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,29,27,.35) 0%, rgba(29,29,27,.82) 62%, #1D1D1B 100%); }
+.abre .wrap { position: relative; padding-top: 120px; padding-bottom: 40px; }
+.abre .rotulo { color: #D9D6D2; }
+h1 { font: 500 40px/1.02 var(--serif); letter-spacing: -0.01em; margin: 12px 0 14px; max-width: 15em; }
+h1 em, h2 em { font-style: italic; }
+.abre p { margin: 0; max-width: 34em; color: #E4E1DD; font-size: 16px; }
+
+/* meses */
+.meses { position: sticky; top: 58px; z-index: 15; background: var(--papel); border-bottom: 1px solid var(--linha); }
+.meses .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+.meses .wrap::-webkit-scrollbar { display: none; }
+.mes-bt { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--linha); background: transparent; cursor: pointer; font: 600 13px/1 var(--sans); font-stretch: 110%; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.mes-bt[aria-current="true"] { background: var(--preto); border-color: var(--preto); color: #fff; }
+.mes-bt i { width: 8px; height: 8px; border-radius: 50%; background: var(--cor); }
+.mes-bt i + i { margin-left: -4px; }
+
+/* ciclo */
+.ciclo { padding-top: 36px; padding-bottom: 12px; scroll-margin-top: 120px; }
+.ciclo-cab { margin-bottom: 22px; }
+.ciclo-cab .rotulo { color: var(--cinza); }
+h2 { font: 500 34px/1.05 var(--serif); margin: 8px 0 10px; }
+.ciclo-cab p { margin: 0; color: var(--preto-700); max-width: 36em; }
+.cafes { display: grid; gap: 22px; }
+
+/* cartão do café */
+.cafe { background: var(--branco); border: 1px solid var(--linha); border-top: 6px solid var(--cor); scroll-margin-top: 130px; }
+.cafe-cab { padding: 22px 20px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; }
+.cafe-cab .rotulo { color: var(--cinza); grid-column: 1 / -1; }
+.cafe h3 { margin: 2px 0 0; font: 500 25px/1.1 var(--serif); letter-spacing: .14em; text-transform: uppercase; }
+.cafe .onde { margin: 6px 0 0; color: var(--preto-700); font-size: 14.5px; }
+.nota-sca { text-align: right; }
+.nota-sca b { display: block; font: 500 46px/0.95 var(--serif); letter-spacing: -0.02em; }
+.nota-sca span { display: block; margin-top: 4px; font: 600 10.5px/1.2 var(--sans); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+
+.bloco { padding: 18px 20px; border-top: 1px solid var(--cinza-100); }
+.bloco > .rotulo { color: var(--cinza); margin: 0 0 12px; }
+
+/* régua da SCA */
+.regua { position: relative; margin: 6px 0 4px; }
+.faixas { display: grid; grid-template-columns: 5fr 5fr 10fr; gap: 3px; }
+.faixas div { height: 10px; background: var(--cinza-100); }
+.faixas div.aqui { background: var(--cor-clara); }
+.marca { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--preto); transform: translateX(-1px); }
+.marca::after { content: attr(data-v); position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font: 700 12px/1 var(--sans); white-space: nowrap; }
+.faixas-rot { display: grid; grid-template-columns: 5fr 5fr 10fr; gap: 3px; margin-top: 7px; font-size: 11.5px; line-height: 1.25; color: var(--cinza); }
+.faixas-rot b { display: block; color: var(--preto); font-weight: 600; }
+.faixas-rot .aqui b { text-decoration: underline; text-decoration-color: var(--cor); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.regua-pad { margin-top: 30px; }
+
+/* xícara */
+.pilulas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.pilulas li { padding: 6px 12px; border-radius: 9999px; background: color-mix(in srgb, var(--cor-clara) 32%, #fff); border: 1px solid color-mix(in srgb, var(--cor-clara) 70%, #fff); font-size: 14px; line-height: 1.2; }
+.pilulas li.final { background: transparent; border-style: dashed; border-color: var(--cor); }
+.perfil-txt { margin: 0; color: var(--preto-700); font-size: 14.5px; }
+
+/* atributos */
+.attr { display: grid; grid-template-columns: 9.5em 1fr 3.2em; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; }
+.attr .v { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.barra { position: relative; height: 8px; background: var(--cinza-100); }
+.barra b { position: absolute; inset: 0 auto 0 0; background: var(--cor); }
+.barra i { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--branco); }
+.escala { display: grid; grid-template-columns: 9.5em 1fr 3.2em; gap: 10px; font-size: 11px; color: var(--cinza); margin-top: 2px; }
+.escala div { display: flex; justify-content: space-between; }
+.sub { margin: 16px 0 6px; font-size: 13px; color: var(--cinza); }
+.xic { display: flex; gap: 5px; }
+.xic span { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--cor); }
+.xic span.cheia { background: var(--cor); }
+.soma { margin-top: 16px; padding: 12px 14px; background: var(--papel); font-size: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-variant-numeric: tabular-nums; }
+.soma b { font-weight: 650; }
+.soma .igual { font: 500 20px/1 var(--serif); }
+
+/* origem */
+.ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+.ficha div { min-width: 0; }
+.ficha dt { font: 600 10.5px/1.3 var(--sans); font-stretch: 120%; letter-spacing: .07em; text-transform: uppercase; color: var(--cinza); }
+.ficha dd { margin: 2px 0 0; font-size: 14.5px; }
+
+/* laudo original */
+.original { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+.miniatura { padding: 0; border: 1px solid var(--linha); background: #fff; cursor: zoom-in; aspect-ratio: 1241 / 1755; overflow: hidden; }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.original p { margin: 0 0 10px; font-size: 14px; color: var(--preto-700); }
+.original p b { color: var(--preto); font-weight: 600; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilula { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 9999px; text-decoration: none; font: 700 12.5px/1 var(--sans); font-stretch: 112%; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; border: 1px solid var(--preto); cursor: pointer; }
+.pilula.escura { background: var(--preto); color: #fff; }
+.pilula.clara { background: transparent; color: var(--preto); }
+
+/* como ler */
+.ler { padding-top: 36px; padding-bottom: 8px; }
+.ler details { border-top: 1px solid var(--linha); }
+.ler details:last-of-type { border-bottom: 1px solid var(--linha); }
+.ler summary { list-style: none; cursor: pointer; padding: 16px 30px 16px 0; position: relative; font: 500 19px/1.25 var(--serif); }
+.ler summary::-webkit-details-marker { display: none; }
+.ler summary::after { content: '+'; position: absolute; right: 2px; top: 13px; font: 400 24px/1 var(--sans); }
+.ler details[open] summary::after { content: '–'; }
+.ler details p { margin: -4px 0 16px; color: var(--preto-700); font-size: 15px; max-width: 40em; }
+
+/* histórico */
+.historico { padding-top: 36px; padding-bottom: 44px; }
+.hist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hist button { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 16px 18px; background: var(--branco); border: 1px solid var(--linha); cursor: pointer; }
+.hist button[aria-current="true"] { border-color: var(--preto); }
+.hist .m { font: 500 20px/1.15 var(--serif); }
+.hist .seta { font-size: 18px; grid-row: 1 / span 2; grid-column: 2; }
+.hist .cs { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--preto-700); }
+.hist .cs span { display: inline-flex; align-items: center; gap: 6px; }
+.hist .cs i { width: 8px; height: 8px; border-radius: 50%; background: var(--cor); }
+.tag-atual { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 9999px; background: var(--preto); color: #fff; font: 650 9.5px/1.2 var(--sans); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; vertical-align: 3px; }
+
+/* rodapé */
+.rodape { background: var(--preto); color: #D9D6D2; padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); font-size: 13.5px; }
+.rodape img { height: 34px; width: auto; margin-bottom: 14px; }
+.rodape p { margin: 0 0 6px; }
+.rodape a { color: #fff; }
+.rodape .legal { color: #A9A6A2; font-size: 12px; margin-top: 14px; }
+
+/* visualizador do laudo */
+.ver { position: fixed; inset: 0; z-index: 50; background: rgba(29,29,27,.96); display: none; flex-direction: column; }
+.ver.aberto { display: flex; }
+.ver-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top)); color: #fff; }
+.ver-barra .t { font-size: 13.5px; line-height: 1.3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ver-barra .acoes { flex: none; }
+.ver .pilula { border-color: #fff; height: 36px; padding: 0 14px; }
+.ver .pilula.clara { color: #fff; }
+.ver .pilula.escura { background: #fff; color: var(--preto); }
+.ver-area { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; padding: 6px 12px calc(16px + env(safe-area-inset-bottom)); }
+.ver-area img { width: 100%; max-width: 820px; margin: 0 auto; background: #fff; cursor: zoom-in; }
+.ver-area.zoom img { width: 200%; max-width: none; cursor: zoom-out; }
+.ver-dica { color: #A9A6A2; text-align: center; font-size: 12px; padding: 0 0 8px; }
+
+@media (min-width: 760px) {
+  .abre .wrap { padding-top: 150px; padding-bottom: 56px; }
+  h1 { font-size: 56px; }
+  h2 { font-size: 42px; }
+  .cafes { grid-template-columns: 1fr 1fr; align-items: start; }
+  .cafe-cab, .bloco { padding-left: 26px; padding-right: 26px; }
+  .hist { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 380px) {
+  .attr, .escala { grid-template-columns: 8em 1fr 2.9em; }
+  .cafe h3 { font-size: 22px; }
+  .nota-sca b { font-size: 40px; }
+}
+@media print {
+  .topo, .meses, .historico, .ler, .rodape, .acoes { display: none !important; }
+  .abre { background: none; color: var(--preto); } .abre::before { display: none; }
+  .cafe { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="https://www.bloomingclub.com.br/" rel="nofollow"><img src="img/logo-branco.png" alt="Blooming Club" width="120" height="30"></a>
+    <span class="rotulo">Laudos</span>
+  </div>
+</header>
+
+<section class="abre">
+  <div class="wrap">
+    <p class="rotulo">Clube Blooming</p>
+    <h1>O laudo de cada café, <em>ciclo a ciclo.</em></h1>
+    <p>Antes de entrar na box, cada café é provado e pontuado por um Q‑Grader na escala da SCA. Aqui ficam os laudos do ciclo atual e de todos os anteriores, com o documento original assinado.</p>
+  </div>
+</section>
+
+<nav class="meses" aria-label="Ciclos">
+  <div class="wrap" id="meses"></div>
+</nav>
+
+<main>
+  <section class="ciclo wrap" id="ciclo" aria-live="polite"></section>
+
+  <section class="ler wrap" id="como-ler">
+    <p class="rotulo" style="color:var(--cinza)">Para entender os números</p>
+    <h2>Como ler <em>um laudo.</em></h2>
+    <details>
+      <summary>O que a pontuação quer dizer</summary>
+      <p>Na escala de 100 pontos da SCA, o café é especial a partir de 80. De 80 a 84,99 a faixa é muito bom; de 85 a 89,99, excelente; de 90 em diante, excepcional. A régua de cada café mostra onde ele ficou.</p>
+    </details>
+    <details>
+      <summary>Os sete atributos com nota</summary>
+      <p>Fragrância e aroma, sabor, acidez, corpo, finalização, equilíbrio e geral recebem nota de 6 a 10, em quartos de ponto. Nessa escala, a faixa do 8 corresponde a excelente. As barras mostram cada nota dentro dessa régua.</p>
+    </details>
+    <details>
+      <summary>Uniformidade, xícara limpa e doçura</summary>
+      <p>Esses três são avaliados xícara por xícara, em 5 xícaras da mesma amostra. Cada xícara sem falha vale 2 pontos, até 10. As bolinhas cheias mostram quantas xícaras passaram.</p>
+    </details>
+    <details>
+      <summary>Como se chega ao total</summary>
+      <p>A pontuação final é a soma dos dez atributos, descontados os defeitos, quando há. Cada cartão mostra a conta, para conferir com o laudo original.</p>
+    </details>
+    <details>
+      <summary>As notas de sabor</summary>
+      <p>São as percepções que o provador registra na prova: aroma, corpo, acidez, os sabores e o final. O próprio laudo avisa que alguns aromas e sabores só são distinguidos por quem tem o paladar treinado.</p>
+    </details>
+    <details>
+      <summary>Quem assina</summary>
+      <p>Os laudos são assinados por Leonardo Custódio, Q‑Grader do Território do Café 33. Q‑Grader é a certificação de provador do Coffee Quality Institute (CQI), renovada a cada 36 meses. Os laudos seguem o formulário clássico de prova da SCA.</p>
+    </details>
+  </section>
+
+  <section class="historico wrap" id="historico">
+    <p class="rotulo" style="color:var(--cinza)">Histórico</p>
+    <h2>Todos os <em>ciclos.</em></h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="img/logo-branco.png" alt="Blooming Club" width="136" height="34">
+    <p>Uma nova origem, todo mês, na sua porta.</p>
+    <p><a href="https://www.bloomingclub.com.br/" rel="nofollow">bloomingclub.com.br</a> · WhatsApp <a href="https://wa.me/5554997081666" rel="nofollow">(54) 99708‑1666</a></p>
+    <p class="legal">Blooming Club Cafés Especiais Ltda · CNPJ 62.660.408/0001-47 · Erechim/RS. Página reservada aos assinantes e a quem recebeu o link.</p>
+  </div>
+</footer>
+
+<div class="ver" id="ver" role="dialog" aria-modal="true" aria-label="Laudo original">
+  <div class="ver-barra">
+    <span class="t" id="ver-t"></span>
+    <span class="acoes">
+      <a class="pilula clara" id="ver-pdf" href="#" target="_blank" rel="nofollow noopener">PDF</a>
+      <button class="pilula escura" id="ver-fechar" type="button">Fechar</button>
+    </span>
+  </div>
+  <p class="ver-dica">Toque no laudo para ampliar</p>
+  <div class="ver-area" id="ver-area"><img id="ver-img" alt=""></div>
+</div>
+
+<script id="dados" type="application/json">{"ciclos":[{"ciclo":"2026-12","mes":"dezembro","ano":"2026","cafes":[{"id":"catucai-amarelo","nome":"Catucaí Amarelo","cor":"fruta-amarela","pontos":87.5,"produtor":"Leonardo Custódio","sitio":"Sítio Ilha do Óleo","cidade":"Campestre","uf":"MG","regiao":"Região Vulcânica, Sul de Minas","altitude":1130,"processo":"Fermentado","safra":"2026/2027","peneira":"16 AC","torra":"Média","notas":["caramelo","chocolate","frutas amarelas","doce de laranja","abacaxi em pedaços"],"final":"mel","descritores":{"aroma":"doce","corpo":"licoroso","acidez":"cítrica"},"atributos":[["Fragrância e aroma",8.25],["Sabor",8.25],["Acidez",8.25],["Corpo",8.25],["Finalização",8.25],["Equilíbrio",8.0],["Geral",8.25]],"xicara":[["Uniformidade",10.0],["Xícara limpa",10.0],["Doçura",10.0]],"data":"15/10/2026","pdf":"laudos/2026-12/catucai-amarelo.pdf","img":"laudos/2026-12/catucai-amarelo.webp","drip":false},{"id":"catuai-vermelho","nome":"Catuaí Vermelho","cor":"mel","pontos":87.0,"produtor":"Gislaine Aparecida Borges","sitio":"Sítio Boa Vista","cidade":"Campestre","uf":"MG","regiao":"Sul de Minas","altitude":1200,"processo":"Cereja descascado","safra":"2026/2027","peneira":"16 AC","torra":"Média","notas":["caramelo","chocolate","mel","cana","rapadura"],"final":"doce de leite","descritores":{"aroma":"doce","corpo":"licoroso","acidez":"cítrica"},"atributos":[["Fragrância e aroma",8.25],["Sabor",8.25],["Acidez",8.25],["Corpo",8.25],["Finalização",8.0],["Equilíbrio",8.0],["Geral",8.0]],"xicara":[["Uniformidade",10.0],["Xícara limpa",10.0],["Doçura",10.0]],"data":"15/11/2026","pdf":"laudos/2026-12/catuai-vermelho.pdf","img":"laudos/2026-12/catuai-vermelho.webp","drip":false},{"id":"catuai-amarelo-moca","nome":"Catuaí Amarelo","cor":"canela","pontos":84.5,"produtor":"Leonardo Custódio","sitio":"Sítio da Pedra","cidade":"Campestre","uf":"MG","regiao":"Região Vulcânica, Sul de Minas","altitude":1200,"processo":"Natural","safra":"2026/2027","peneira":"Moca 11","torra":"Média","notas":["caramelo","chocolate","frutas amarelas"],"final":"doce de leite","descritores":{"aroma":"doce","corpo":"licoroso","acidez":"cítrica"},"atributos":[["Fragrância e aroma",8.0],["Sabor",8.0],["Acidez",8.0],["Corpo",8.0],["Finalização",7.5],["Equilíbrio",7.5],["Geral",7.5]],"xicara":[["Uniformidade",10.0],["Xícara limpa",10.0],["Doçura",10.0]],"data":"16/07/2026","pdf":"laudos/2026-12/catuai-amarelo-moca.pdf","img":"laudos/2026-12/catuai-amarelo-moca.webp","drip":true}]},{"ciclo":"2026-11","mes":"novembro","ano":"2026","cafes":[{"id":"arara","nome":"Arara","cor":"tangerina","pontos":88.0,"produtor":"Território do Café","sitio":"Sítio da Pedra","cidade":"Campestre","uf":"MG","regiao":"Região Vulcânica, Sul de Minas","altitude":1150,"processo":"Natural","safra":"2026/2027","peneira":"16 AC","torra":"Média","notas":["caramelo tostado","chocolate","milho verde","tangerina","mamão papaia"],"final":"mel","descritores":{"aroma":"doce","corpo":"licoroso","acidez":"cítrica"},"atributos":[["Fragrância e aroma",8.25],["Sabor",8.25],["Acidez",8.25],["Corpo",8.5],["Finalização",8.25],["Equilíbrio",8.25],["Geral",8.25]],"xicara":[["Uniformidade",10.0],["Xícara limpa",10.0],["Doçura",10.0]],"data":"15/11/2026","pdf":"laudos/2026-11/arara.pdf","img":"laudos/2026-11/arara.webp","drip":false},{"id":"catuai-vermelho","nome":"Catuaí Vermelho","cor":"fruta-amarela","pontos":87.5,"produtor":"Território do Café","sitio":"Sítio Tijuco Preto","cidade":"Campestre","uf":"MG","regiao":"Região Vulcânica, Sul de Minas","altitude":1130,"processo":"Fermentado","safra":"2026/2027","peneira":"16 AC","torra":"Média","notas":["caramelo","chocolate","frutas amarelas","doce de laranja","abacaxi em pedaços"],"final":"mel","descritores":{"aroma":"doce","corpo":"licoroso","acidez":"cítrica"},"atributos":[["Fragrância e aroma",8.25],["Sabor",8.25],["Acidez",8.25],["Corpo",8.25],["Finalização",8.25],["Equilíbrio",8.0],["Geral",8.25]],"xicara":[["Uniformidade",10.0],["Xícara limpa",10.0],["Doçura",10.0]],"data":"15/11/2026","pdf":"laudos/2026-11/catuai-vermelho.pdf","img":"laudos/2026-11/catuai-vermelho.webp","drip":false}]}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('dados').textContent).ciclos;
+  if (!D.length) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v, casas) { return v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }); };
+  var pts = function (v) { return v % 1 ? num(v, v * 100 % 50 ? 2 : 1) : String(v); };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var faixa = function (p) { return p >= 90 ? 2 : p >= 85 ? 1 : 0; };
+  var FAIXAS = [['Muito bom', '80 a 84,99'], ['Excelente', '85 a 89,99'], ['Excepcional', '90 ou mais']];
+  var nCafes = ['', 'um café', 'dois cafés', 'três cafés', 'quatro cafés'];
+
+  function lista(itens) { return itens.length < 2 ? itens.join('') : itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1]; }
+
+  function cartao(c, i, ciclo) {
+    var f = faixa(c.pontos);
+    var posicao = Math.max(0, Math.min(100, (c.pontos - 80) / 20 * 100));
+    var soma7 = c.atributos.reduce(function (s, a) { return s + a[1]; }, 0);
+    var somaX = c.xicara.reduce(function (s, a) { return s + a[1]; }, 0);
+    var d = c.descritores || {};
+    var perfil = [];
+    if (d.aroma) perfil.push('aroma ' + d.aroma);
+    if (d.corpo) perfil.push('corpo ' + d.corpo);
+    if (d.acidez) perfil.push('acidez ' + d.acidez);
+    perfil.push('final de ' + c.final);
+    var h = '';
+    h += '<article class="cafe" data-cor="' + c.cor + '" id="' + ciclo.ciclo + '-' + c.id + '">';
+    var doCiclo = ciclo.cafes.filter(function (x) { return !x.drip; }).length;
+    h += '<div class="cafe-cab"><p class="rotulo">' + (c.drip ? 'Nos Drip Coffees da box' : 'Café ' + (i + 1) + ' de ' + doCiclo) + '</p>';
+    h += '<div><h3>' + esc(c.nome) + '</h3><p class="onde">' + esc(c.sitio) + ' · ' + esc(c.cidade) + ', ' + c.uf + ' · ' + num(c.altitude, 0) + ' m</p></div>';
+    h += '<div class="nota-sca"><b>' + pts(c.pontos) + '</b><span>pontos SCA</span></div></div>';
+
+    h += '<div class="bloco"><p class="rotulo">Onde ficou na escala da SCA</p><div class="regua regua-pad"><div class="faixas">';
+    for (var k = 0; k < 3; k++) h += '<div' + (k === f ? ' class="aqui"' : '') + '></div>';
+    h += '</div><span class="marca" style="left:' + posicao + '%" data-v="' + pts(c.pontos) + '"></span></div><div class="faixas-rot">';
+    for (k = 0; k < 3; k++) h += '<div' + (k === f ? ' class="aqui"' : '') + '><b>' + FAIXAS[k][0] + '</b>' + FAIXAS[k][1] + '</div>';
+    h += '</div></div>';
+
+    h += '<div class="bloco"><p class="rotulo">Na xícara</p><ul class="pilulas">';
+    c.notas.forEach(function (n) { h += '<li>' + esc(cap(n)) + '</li>'; });
+    h += '<li class="final">Final de ' + esc(c.final) + '</li></ul>';
+    h += '<p class="perfil-txt">' + esc(cap(perfil.join(' · '))) + '.</p></div>';
+
+    h += '<div class="bloco"><p class="rotulo">Os dez atributos do laudo</p>';
+    c.atributos.forEach(function (a) {
+      h += '<div class="attr"><span>' + a[0] + '</span><span class="barra" role="img" aria-label="' + a[0] + ' ' + num(a[1], 2) + ' na escala de 6 a 10"><b style="width:' + ((a[1] - 6) / 4 * 100) + '%"></b><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></span><span class="v">' + num(a[1], 2) + '</span></div>';
+    });
+    h += '<div class="escala"><span></span><div><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><span></span></div>';
+    h += '<p class="sub">Avaliados xícara por xícara, em 5 xícaras (2 pontos cada)</p>';
+    c.xicara.forEach(function (a) {
+      var cheias = Math.round(a[1] / 2), b = '';
+      for (var x = 0; x < 5; x++) b += '<span' + (x < cheias ? ' class="cheia"' : '') + '></span>';
+      h += '<div class="attr"><span>' + a[0] + '</span><span class="xic" role="img" aria-label="' + a[0] + ': ' + cheias + ' de 5 xícaras">' + b + '</span><span class="v">' + num(a[1], 2) + '</span></div>';
+    });
+    h += '<div class="soma"><span>7 atributos <b>' + num(soma7, 2) + '</b></span><span>+</span><span>xícara a xícara <b>' + num(somaX, 2) + '</b></span><span class="igual">= ' + pts(c.pontos) + '</span></div></div>';
+
+    h += '<div class="bloco"><p class="rotulo">Origem e preparo do lote</p><dl class="ficha">';
+    [['Produtor', c.produtor], ['Região', c.regiao], ['Variedade', c.nome], ['Processo', c.processo], ['Altitude', num(c.altitude, 0) + ' m'], ['Peneira', c.peneira], ['Safra', c.safra], ['Torra', c.torra]].forEach(function (r) {
+      if (r[1]) h += '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    });
+    h += '</dl></div>';
+
+    h += '<div class="bloco"><p class="rotulo">Laudo original</p><div class="original">';
+    h += '<button class="miniatura" type="button" data-ver="' + i + '" aria-label="Ver o laudo original de ' + esc(c.nome) + '"><img src="' + c.img + '" alt="" width="96" height="136"></button>';
+    h += '<div><p><b>Provado em ' + c.data + '</b><br>Leonardo Custódio, Q‑Grader · Território do Café 33</p>';
+    h += '<span class="acoes"><button class="pilula escura" type="button" data-ver="' + i + '">Ver laudo</button><a class="pilula clara" href="' + c.pdf + '" download rel="nofollow">Baixar PDF</a></span></div>';
+    h += '</div></div></article>';
+    return h;
+  }
+
+  var atual = null;
+
+  function mostrar(id, rolar) {
+    var ciclo = D.filter(function (c) { return c.ciclo === id; })[0] || D[0];
+    atual = ciclo;
+    var nomes = ciclo.cafes.filter(function (c) { return !c.drip; }).map(function (c) { return c.nome; });
+    var drips = ciclo.cafes.filter(function (c) { return c.drip; }).map(function (c) { return c.nome; });
+    var h = '<div class="ciclo-cab"><p class="rotulo">' + (ciclo === D[0] ? 'Ciclo atual' : 'Ciclo anterior') + '</p>';
+    h += '<h2>' + cap(ciclo.mes) + ' <em>de ' + ciclo.ano + '.</em></h2>';
+    h += '<p>' + cap(nCafes[nomes.length] || nomes.length + ' cafés') + ' neste ciclo: ' + esc(lista(nomes)) + '.' + (drips.length ? ' Nos Drip Coffees da box vai o ' + esc(lista(drips)) + '.' : '') + ' Os dados abaixo saem do laudo de cada um.</p></div>';
+    h += '<div class="cafes">' + ciclo.cafes.map(function (c, i) { return cartao(c, i, ciclo); }).join('') + '</div>';
+    $('ciclo').innerHTML = h;
+    document.querySelectorAll('[data-ciclo]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-ciclo') === ciclo.ciclo ? 'true' : 'false'); });
+    var bt = document.querySelector('.mes-bt[aria-current="true"]');
+    if (bt && bt.scrollIntoView) bt.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (rolar) $('ciclo').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var mh = '', hh = '';
+  D.forEach(function (c, n) {
+    var pontos = c.cafes.map(function (x) { return '<i data-cor="' + x.cor + '"></i>'; }).join('');
+    mh += '<button class="mes-bt" type="button" data-ciclo="' + c.ciclo + '">' + pontos + c.mes.slice(0, 3) + ' ' + c.ano + '</button>';
+    hh += '<li><button type="button" data-ciclo="' + c.ciclo + '"><span class="m">' + cap(c.mes) + ' de ' + c.ano + (n === 0 ? '<span class="tag-atual">Atual</span>' : '') + '</span><span class="seta" aria-hidden="true">→</span><span class="cs">' +
+      c.cafes.map(function (x) { return '<span data-cor="' + x.cor + '"><i></i>' + esc(x.nome) + (x.drip ? ' (Drip Coffees)' : '') + ' · ' + pts(x.pontos) + '</span>'; }).join('') + '</span></button></li>';
+  });
+  $('meses').innerHTML = mh;
+  $('hist').innerHTML = hh;
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ciclo]');
+    if (b) { history.replaceState(null, '', '#' + b.getAttribute('data-ciclo')); mostrar(b.getAttribute('data-ciclo'), true); return; }
+    var v = e.target.closest('[data-ver]');
+    if (v) abrir(atual.cafes[+v.getAttribute('data-ver')]);
+  });
+
+  // visualizador
+  var ver = $('ver'), area = $('ver-area'), ultimoFoco = null;
+  function abrir(c) {
+    ultimoFoco = document.activeElement;
+    $('ver-img').src = c.img;
+    $('ver-img').alt = 'Laudo original de ' + c.nome + ', ' + pts(c.pontos) + ' pontos';
+    $('ver-t').textContent = c.nome + ' · ' + pts(c.pontos) + ' pontos · ' + c.data;
+    $('ver-pdf').href = c.pdf;
+    area.classList.remove('zoom'); area.scrollTop = 0;
+    ver.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+    $('ver-fechar').focus();
+  }
+  function fechar() {
+    ver.classList.remove('aberto');
+    document.body.style.overflow = '';
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $('ver-fechar').addEventListener('click', fechar);
+  $('ver-img').addEventListener('click', function (e) {
+    var r = this.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    area.classList.toggle('zoom');
+    if (area.classList.contains('zoom')) {
+      area.scrollLeft = fx * area.scrollWidth - area.clientWidth / 2;
+      area.scrollTop = fy * this.getBoundingClientRect().height - area.clientHeight / 2 + this.offsetTop;
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ver.classList.contains('aberto')) fechar(); });
+
+  var inicio = (location.hash || '').slice(1, 8);
+  mostrar(inicio, false);
+  if (location.hash.length > 8) { var alvo = document.getElementById(location.hash.slice(1)); if (alvo) alvo.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>
