@@ -272,7 +272,6 @@ h2 { font: 500 34px/1.05 var(--serif); margin: 8px 0 10px; }
   <div class="ver-barra">
     <span class="t" id="ver-t"></span>
     <span class="acoes">
-      <a class="pilula clara" id="ver-pdf" href="#" target="_blank" rel="nofollow noopener">PDF</a>
       <button class="pilula escura" id="ver-fechar" type="button">Fechar</button>
     </span>
   </div>
@@ -347,7 +346,7 @@ h2 { font: 500 34px/1.05 var(--serif); margin: 8px 0 10px; }
     h += '<div class="bloco"><p class="rotulo">Laudo original</p><div class="original">';
     h += '<button class="miniatura" type="button" data-ver="' + i + '" aria-label="Ver o laudo original de ' + esc(c.nome) + '"><img src="' + c.img + '" alt="" width="96" height="136"></button>';
     h += '<div><p><b>Provado em ' + c.data + '</b><br>Leonardo Custódio, Q‑Grader · Território do Café 33</p>';
-    h += '<span class="acoes"><button class="pilula escura" type="button" data-ver="' + i + '">Ver laudo</button><a class="pilula clara" href="' + c.pdf + '" download rel="nofollow">Baixar PDF</a></span></div>';
+    h += '<span class="acoes"><button class="pilula escura" type="button" data-ver="' + i + '">Ver laudo</button></span></div>';
     h += '</div></div></article>';
     return h;
   }
@@ -394,7 +393,6 @@ h2 { font: 500 34px/1.05 var(--serif); margin: 8px 0 10px; }
     $('ver-img').src = c.img;
     $('ver-img').alt = 'Laudo original de ' + c.nome + ', ' + pts(c.pontos) + ' pontos';
     $('ver-t').textContent = c.nome + ' · ' + pts(c.pontos) + ' pontos · ' + c.data;
-    $('ver-pdf').href = c.pdf;
     area.classList.remove('zoom'); area.scrollTop = 0;
     ver.classList.add('aberto');
     document.body.style.overflow = 'hidden';
