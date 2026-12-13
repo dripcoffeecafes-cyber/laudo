@@ -1,0 +1,64 @@
+{
+ "ciclos": [
+  {
+   "ciclo": "2026-12",
+   "mes": "Dezembro",
+   "titulo": "Dois microlotes de Campestre,",
+   "titulo_2": "com laudo de Q‑Grader.",
+   "cafes": [
+    {
+     "nome": "Catucaí Amarelo",
+     "cor": "fruta-amarela",
+     "pontos": "87,5",
+     "origem": "Sítio Ilha do Óleo · Campestre, MG · 1.130 m",
+     "notas": [
+      "frutas amarelas",
+      "doce de laranja",
+      "mel"
+     ]
+    },
+    {
+     "nome": "Catuaí Vermelho",
+     "cor": "mel",
+     "pontos": "87",
+     "origem": "Sítio Boa Vista · Campestre, MG · 1.200 m",
+     "notas": [
+      "caramelo",
+      "rapadura",
+      "doce de leite"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": "2026-11",
+   "mes": "Novembro",
+   "titulo": "Dois microlotes de Campestre,",
+   "titulo_2": "com laudo de Q‑Grader.",
+   "cafes": [
+    {
+     "nome": "Arara",
+     "cor": "tangerina",
+     "pontos": "88",
+     "origem": "Sítio da Pedra · Campestre, MG · 1.150 m",
+     "notas": [
+      "tangerina",
+      "mamão papaia",
+      "mel"
+     ]
+    },
+    {
+     "nome": "Catuaí Vermelho",
+     "cor": "fruta-amarela",
+     "pontos": "87,5",
+     "origem": "Sítio Tijuco Preto · Campestre, MG · 1.130 m",
+     "notas": [
+      "doce de laranja",
+      "abacaxi em pedaços",
+      "mel"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -43,7 +43,32 @@ def cafe(cid, c, ciclo, drip=False):
         'xicara': [[rot, float(c[k])] for k, rot in XICARA],
         'data': '%s/%s/%s' % (data[8:10], data[5:7], data[:4]),
         'pdf': base + '.pdf', 'img': base + '.webp', 'drip': drip,
+        'destaque': c.get('destaque'),
     }
+
+
+NUM = {1: 'Um microlote', 2: 'Dois microlotes', 3: 'Três microlotes', 4: 'Quatro microlotes'}
+
+
+def resumo(ciclo, cafes_fichas):
+    """Ciclo resumido para a página do clube (www): lido por ela em clube.json."""
+    cafes = []
+    for c in cafes_fichas:
+        if c['drip']:
+            continue
+        dest = c.get('destaque') or (c['notas'][-2:] + [c['final']])
+        if len(dest) != 3:
+            sys.exit('%s/%s: destaque precisa de 3 notas' % (ciclo, c['id']))
+        pts = ('%g' % c['pontos']).replace('.', ',')
+        alt = '{:,}'.format(int(c['altitude'])).replace(',', '.')
+        cafes.append({'nome': c['nome'], 'cor': c['cor'], 'pontos': pts,
+                      'origem': '%s · %s, %s · %s m' % (c['sitio'], c['cidade'], c['uf'], alt),
+                      'notas': dest})
+    cidades = {c['cidade'] for c in cafes_fichas if not c['drip']}
+    onde = ('de ' + cidades.pop()) if len(cidades) == 1 else 'do Sul de Minas'
+    return {'ciclo': ciclo, 'mes': MESES[int(ciclo[5:]) - 1].capitalize(),
+            'titulo': '%s %s,' % (NUM.get(len(cafes), '%d microlotes' % len(cafes)), onde),
+            'titulo_2': 'com laudo de Q‑Grader.', 'cafes': cafes}
 
 
 def main(acervo):
@@ -67,6 +92,10 @@ def main(acervo):
                   lambda m: m.group(1) + dados + m.group(2), html, flags=re.S)
     assert novo != html or dados in html
     open(html_path, 'w', encoding='utf-8').write(novo)
+    # ciclo resumido para a página do clube no www (Adriano, 13/12): ela lê este arquivo, sem mexer na Betalabs
+    clube = {'ciclos': [resumo(c['ciclo'], c['cafes']) for c in ciclos]}
+    open(os.path.join(AQUI, 'clube.json'), 'w', encoding='utf-8').write(
+        json.dumps(clube, ensure_ascii=False, indent=1) + '\n')
     print('%d ciclos: %s' % (len(ciclos), ', '.join(c['ciclo'] for c in ciclos)))
 
 
