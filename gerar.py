@@ -6,7 +6,7 @@ Uso: python3 gerar.py CAMINHO_DO_ACERVO
 Cada ciclo entra na página quando tem ficha conferida ou a conferir e os
 arquivos laudos/AAAA-MM/<id>.pdf e .webp (a imagem sai do PDF: ver README).
 """
-import json, os, re, sys
+import datetime, json, os, re, sys
 import yaml
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -65,10 +65,31 @@ def resumo(ciclo, cafes_fichas):
                       'origem': '%s · %s, %s · %s m' % (c['sitio'], c['cidade'], c['uf'], alt),
                       'notas': dest})
     cidades = {c['cidade'] for c in cafes_fichas if not c['drip']}
-    onde = ('de ' + cidades.pop()) if len(cidades) == 1 else 'do Sul de Minas'
+    onde = ('de ' + cidades.pop()) if len(cidades) == 1 else (
+        'da Região Vulcânica' if all('Vulcânica' in c['regiao'] for c in cafes_fichas if not c['drip'])
+        else 'do Sul de Minas')
     return {'ciclo': ciclo, 'mes': MESES[int(ciclo[5:]) - 1].capitalize(),
             'titulo': '%s %s,' % (NUM.get(len(cafes), '%d microlotes' % len(cafes)), onde),
             'titulo_2': 'com laudo de Q‑Grader.', 'cafes': cafes}
+
+
+def para_clube(ciclos):
+    """Lista do clube.json. Ciclo que começa a valer antes do mês dele (vale_desde na ficha):
+    a página do www só mostra chave até o mês de hoje e ignora a chave já escrita nela. Por isso o
+    ciclo antecipado entra também com a véspera do mês em que começou (vale_desde 2026-12-24 ->
+    chave 2026-11-30) e o ciclo que ele substituiu sai do clube.json (segue no index.html)."""
+    saida, fora = [], set()
+    for c in ciclos:
+        if c['ciclo'] in fora:
+            continue
+        r = resumo(c['ciclo'], c['cafes'])
+        saida.append(r)
+        desde = str(c.get('vale_desde') or '')
+        if desde and desde[:7] < c['ciclo']:
+            vespera = datetime.date(int(desde[:4]), int(desde[5:7]), 1) - datetime.timedelta(days=1)
+            saida.append(dict(r, ciclo=vespera.isoformat()))
+            fora.add(desde[:7])
+    return {'ciclos': saida}
 
 
 def main(acervo):
@@ -84,8 +105,8 @@ def main(acervo):
         # café só dos Drip Coffees (bloco drip: da ficha) vem depois dos cafés do ciclo
         cafes += [cafe(cid, c, ciclo, True) for cid, c in (f.get('drip') or {}).items()]
         ciclos.append({'ciclo': ciclo, 'mes': MESES[int(ciclo[5:]) - 1], 'ano': ciclo[:4],
-                       'cafes': cafes})
-    dados = json.dumps({'ciclos': ciclos}, ensure_ascii=False, separators=(',', ':'))
+                       'cafes': cafes, 'vale_desde': f.get('vale_desde')})
+    dados = json.dumps({'ciclos': [{k: v for k, v in c.items() if k != 'vale_desde'} for c in ciclos]}, ensure_ascii=False, separators=(',', ':'))
     html_path = os.path.join(AQUI, 'index.html')
     html = open(html_path, encoding='utf-8').read()
     novo = re.sub(r'(<script id="dados" type="application/json">).*?(</script>)',
@@ -93,7 +114,7 @@ def main(acervo):
     assert novo != html or dados in html
     open(html_path, 'w', encoding='utf-8').write(novo)
     # ciclo resumido para a página do clube no www (Adriano, 13/12): ela lê este arquivo, sem mexer na Betalabs
-    clube = {'ciclos': [resumo(c['ciclo'], c['cafes']) for c in ciclos]}
+    clube = para_clube(ciclos)
     open(os.path.join(AQUI, 'clube.json'), 'w', encoding='utf-8').write(
         json.dumps(clube, ensure_ascii=False, indent=1) + '\n')
     print('%d ciclos: %s' % (len(ciclos), ', '.join(c['ciclo'] for c in ciclos)))

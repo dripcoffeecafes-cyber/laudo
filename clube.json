@@ -1,31 +1,61 @@
 {
  "ciclos": [
   {
-   "ciclo": "2026-12",
-   "mes": "Dezembro",
-   "titulo": "Dois microlotes de Campestre,",
+   "ciclo": "2027-01",
+   "mes": "Janeiro",
+   "titulo": "Dois microlotes da Região Vulcânica,",
    "titulo_2": "com laudo de Q‑Grader.",
    "cafes": [
-    {
-     "nome": "Catucaí Amarelo",
-     "cor": "fruta-amarela",
-     "pontos": "87,5",
-     "origem": "Sítio Ilha do Óleo · Campestre, MG · 1.130 m",
-     "notas": [
-      "frutas amarelas",
-      "doce de laranja",
-      "mel"
-     ]
-    },
     {
      "nome": "Catuaí Vermelho",
      "cor": "mel",
      "pontos": "87",
-     "origem": "Sítio Boa Vista · Campestre, MG · 1.200 m",
+     "origem": "Sítio Boa Vista · Campestre, MG · 1.150 m",
      "notas": [
-      "caramelo",
-      "rapadura",
+      "calda de pudim",
+      "açúcar mascavo",
       "doce de leite"
+     ]
+    },
+    {
+     "nome": "Geisha",
+     "cor": "fruta-amarela",
+     "pontos": "86",
+     "origem": "Fazenda Recreio · São Sebastião da Grama, SP · 1.130 m",
+     "notas": [
+      "frutas amarelas",
+      "baunilha",
+      "mel"
+     ]
+    }
+   ]
+  },
+  {
+   "ciclo": "2026-11-30",
+   "mes": "Janeiro",
+   "titulo": "Dois microlotes da Região Vulcânica,",
+   "titulo_2": "com laudo de Q‑Grader.",
+   "cafes": [
+    {
+     "nome": "Catuaí Vermelho",
+     "cor": "mel",
+     "pontos": "87",
+     "origem": "Sítio Boa Vista · Campestre, MG · 1.150 m",
+     "notas": [
+      "calda de pudim",
+      "açúcar mascavo",
+      "doce de leite"
+     ]
+    },
+    {
+     "nome": "Geisha",
+     "cor": "fruta-amarela",
+     "pontos": "86",
+     "origem": "Fazenda Recreio · São Sebastião da Grama, SP · 1.130 m",
+     "notas": [
+      "frutas amarelas",
+      "baunilha",
+      "mel"
      ]
     }
    ]
