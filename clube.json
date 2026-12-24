@@ -8,7 +8,7 @@
    "cafes": [
     {
      "nome": "Catuaí Vermelho",
-     "cor": "mel",
+     "cor": "cereja",
      "pontos": "87",
      "origem": "Sítio Boa Vista · Campestre, MG · 1.150 m",
      "notas": [
@@ -19,7 +19,7 @@
     },
     {
      "nome": "Geisha",
-     "cor": "fruta-amarela",
+     "cor": "flor",
      "pontos": "86",
      "origem": "Fazenda Recreio · São Sebastião da Grama, SP · 1.130 m",
      "notas": [
@@ -38,7 +38,7 @@
    "cafes": [
     {
      "nome": "Catuaí Vermelho",
-     "cor": "mel",
+     "cor": "cereja",
      "pontos": "87",
      "origem": "Sítio Boa Vista · Campestre, MG · 1.150 m",
      "notas": [
@@ -49,7 +49,7 @@
     },
     {
      "nome": "Geisha",
-     "cor": "fruta-amarela",
+     "cor": "flor",
      "pontos": "86",
      "origem": "Fazenda Recreio · São Sebastião da Grama, SP · 1.130 m",
      "notas": [
