@@ -129,6 +129,14 @@ def main(acervo):
         cafes += [cafe(cid, c, ciclo, True) for cid, c in (f.get('drip') or {}).items()]
         ciclos.append({'ciclo': ciclo, 'mes': MESES[int(ciclo[5:]) - 1], 'ano': ciclo[:4],
                        'cafes': cafes, 'vale_desde': f.get('vale_desde')})
+    # Drip Coffees (Adriano, 24/12): sem laudo novo (ficha sem o bloco drip:), segue o café do ciclo anterior.
+    # Só vale para os Drip Coffees; os cafés do ciclo vêm sempre da ficha do mês.
+    anterior = []
+    for c in reversed(ciclos):
+        drips = [x for x in c['cafes'] if x['drip']]
+        if not drips and anterior:
+            c['cafes'] = c['cafes'] + anterior
+        anterior = drips or anterior
     dados = json.dumps({'ciclos': [{k: v for k, v in c.items() if k != 'vale_desde'} for c in ciclos]}, ensure_ascii=False, separators=(',', ':'))
     html_path = os.path.join(AQUI, 'index.html')
     html = open(html_path, encoding='utf-8').read()
