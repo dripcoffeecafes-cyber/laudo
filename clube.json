@@ -15,6 +15,17 @@
       "calda de pudim",
       "açúcar mascavo",
       "doce de leite"
+     ],
+     "principal": "#E2571E",
+     "cores": [
+      "#E2571E",
+      "#A8683A",
+      "#EBC59A"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#FFFFFF",
+      "#1D1D1B"
      ]
     },
     {
@@ -26,6 +37,17 @@
       "frutas amarelas",
       "baunilha",
       "mel"
+     ],
+     "principal": "#FFD91A",
+     "cores": [
+      "#FFD91A",
+      "#FFF0C2",
+      "#F5B301"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#1D1D1B",
+      "#1D1D1B"
      ]
     }
    ]
@@ -45,6 +67,17 @@
       "calda de pudim",
       "açúcar mascavo",
       "doce de leite"
+     ],
+     "principal": "#E2571E",
+     "cores": [
+      "#E2571E",
+      "#A8683A",
+      "#EBC59A"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#FFFFFF",
+      "#1D1D1B"
      ]
     },
     {
@@ -56,6 +89,17 @@
       "frutas amarelas",
       "baunilha",
       "mel"
+     ],
+     "principal": "#FFD91A",
+     "cores": [
+      "#FFD91A",
+      "#FFF0C2",
+      "#F5B301"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#1D1D1B",
+      "#1D1D1B"
      ]
     }
    ]
@@ -75,6 +119,17 @@
       "tangerina",
       "mamão papaia",
       "mel"
+     ],
+     "principal": "#FF8A1F",
+     "cores": [
+      "#FF8A1F",
+      "#FF6F61",
+      "#F5B301"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#1D1D1B",
+      "#1D1D1B"
      ]
     },
     {
@@ -86,6 +141,17 @@
       "doce de laranja",
       "abacaxi em pedaços",
       "mel"
+     ],
+     "principal": "#E6F04A",
+     "cores": [
+      "#FF5C1A",
+      "#E6F04A",
+      "#F5B301"
+     ],
+     "tintas": [
+      "#1D1D1B",
+      "#1D1D1B",
+      "#1D1D1B"
      ]
     }
    ]

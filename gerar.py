@@ -18,6 +18,25 @@ ATRIB = [('aroma', 'Fragrância e aroma'), ('sabor', 'Sabor'), ('acidez', 'Acide
 XICARA = [('uniformidade', 'Uniformidade'), ('xicara_limpa', 'Xícara limpa'), ('docura', 'Doçura')]
 
 
+CORES = {}   # nota -> cor, de 00-marca/cores-notas.json do acervo (Adriano, 24/12: uma cor por nota)
+
+
+def cor_nota(nota):
+    if nota not in CORES:
+        sys.exit('nota sem cor em 00-marca/cores-notas.json: %s' % nota)
+    return CORES[nota]
+
+
+def tinta(cor):
+    """Preto ou branco: o que der mais contraste sobre a cor."""
+    def lum(h):
+        v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    f, p = lum(cor), lum('#1D1D1B')
+    return '#1D1D1B' if (f + .05) / (p + .05) >= 1.05 / (f + .05) else '#FFFFFF'
+
+
 def ler_ficha(caminho):
     texto = open(caminho, encoding='utf-8').read()
     return yaml.safe_load(texto.split('---')[1])
@@ -43,6 +62,8 @@ def cafe(cid, c, ciclo, drip=False):
         'xicara': [[rot, float(c[k])] for k, rot in XICARA],
         'data': '%s/%s/%s' % (data[8:10], data[5:7], data[:4]),
         'pdf': base + '.pdf', 'img': base + '.webp', 'drip': drip,
+        'principal': cor_nota(c.get('principal') or (c.get('destaque') or c['notas'])[0]),
+        'cores': {n: [cor_nota(n), tinta(cor_nota(n))] for n in c['notas'] + [c['final']]},
         'destaque': c.get('destaque'), 'premio': c.get('premio'),
     }
 
@@ -63,7 +84,8 @@ def resumo(ciclo, cafes_fichas):
         alt = '{:,}'.format(int(c['altitude'])).replace(',', '.')
         cafes.append({'nome': c['nome'], 'cor': c['cor'], 'pontos': pts,
                       'origem': '%s · %s, %s · %s m' % (c['sitio'], c['cidade'], c['uf'], alt),
-                      'notas': dest})
+                      'notas': dest, 'principal': c['principal'],
+                      'cores': [cor_nota(n) for n in dest], 'tintas': [tinta(cor_nota(n)) for n in dest]})
     cidades = {c['cidade'] for c in cafes_fichas if not c['drip']}
     onde = ('de ' + cidades.pop()) if len(cidades) == 1 else (
         'da Região Vulcânica' if all('Vulcânica' in c['regiao'] for c in cafes_fichas if not c['drip'])
@@ -95,6 +117,7 @@ def para_clube(ciclos):
 def main(acervo):
     pasta = os.path.join(acervo, '03-banco', 'ciclos')
     ciclos = []
+    CORES.update(json.load(open(os.path.join(acervo, '00-marca', 'cores-notas.json'), encoding='utf-8')))
     for nome in sorted(os.listdir(pasta), reverse=True):
         if not re.match(r'\d{4}-\d{2}\.md$', nome):
             continue
