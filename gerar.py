@@ -43,7 +43,7 @@ def cafe(cid, c, ciclo, drip=False):
         'xicara': [[rot, float(c[k])] for k, rot in XICARA],
         'data': '%s/%s/%s' % (data[8:10], data[5:7], data[:4]),
         'pdf': base + '.pdf', 'img': base + '.webp', 'drip': drip,
-        'destaque': c.get('destaque'),
+        'destaque': c.get('destaque'), 'premio': c.get('premio'),
     }
 
 

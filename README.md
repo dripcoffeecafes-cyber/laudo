@@ -9,6 +9,7 @@ Página laudo.bloomingclub.com.br: os laudos do ciclo atual e o histórico, só 
 3. `python3 gerar.py CAMINHO_DO_ACERVO`: grava os dados no index.html, confere se a soma dos atributos bate com os pontos e gera o `clube.json`.
    O `clube.json` alimenta a seção do ciclo da página do clube (www.bloomingclub.com.br): mês, título, pílulas e um cartão por café (pontos, sítio e 3 notas). Ela mostra o ciclo mais recente que não seja de mês futuro; por isso o ciclo novo pode subir antes do mês começar. As 3 notas vêm do campo `destaque:` da ficha (sem ele: as duas últimas notas e o final).
    Ciclo que começa antes do mês dele: `vale_desde: AAAA-MM-DD` na ficha. O gerador põe o ciclo novo no www na hora (explicação em `para_clube`, no gerar.py).
+   Café premiado: `premio:` na ficha (texto completo, com categoria e concurso); aparece no cartão da página de laudos.
 4. Commit no main (publica na hora pelo GitHub Pages).
 
 ## Voltar atrás
